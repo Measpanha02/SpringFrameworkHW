@@ -22,6 +22,3 @@ public interface AccountService {
     void deletedAccount(Integer id);
 
 }
-
-
-

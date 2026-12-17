@@ -1,19 +1,8 @@
 package saran.spring.banking.entity;
 
-import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
-import java.time.LocalDateTime;
 
-@Setter
-@Getter
-@NoArgsConstructor
-@AllArgsConstructor
 @Table(name = "customers")
-@Entity
 public class Customer {
 
     @Id
@@ -21,8 +10,6 @@ public class Customer {
     private Long id;
     private String fullName;
     private String email;
-    private String phoneNumber;
-    private LocalDateTime createdAt;
 
     public Long getId() {
         return id;
@@ -48,19 +35,11 @@ public class Customer {
         this.email = email;
     }
 
-    public String getPhoneNumber() {
-        return phoneNumber;
     }
 
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
     }
 
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
     }
 
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
     }
 }

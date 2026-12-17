@@ -21,48 +21,26 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public CustomerResponse createCustomer(CustomerRequest customerRequest) {
         Customer customer = new Customer();
-        customer.setFullName(customerRequest.fullName());
-        customer.setEmail(customerRequest.email());
-        customer.setPhoneNumber(customerRequest.phoneNumber());
-
-        return CustomerResponse.fromCustomerEntity(customerRepository.save(customer));
     }
 
     @Override
-    public List<CustomerResponse> getAllCustomer() {
         return customerRepository.findAll()
                 .stream()
-                .map(CustomerResponse::fromCustomerEntity)
                 .toList();
     }
 
     @Override
     public CustomerResponse getCustomerById(Long id) {
-        return CustomerResponse.fromCustomerEntity(findCustomerById(id));
     }
 
     @Override
-    public CustomerResponse updateCustomer(Long id, CustomerRequest customerRequest) {
-        Customer exitCustomer = findCustomerById(id);
-        exitCustomer.setFullName(customerRequest.fullName());
-        exitCustomer.setEmail(customerRequest.email());
-        exitCustomer.setPhoneNumber(customerRequest.phoneNumber());
-
-        return CustomerResponse.fromCustomerEntity(customerRepository.save(exitCustomer));
-
     }
 
     @Override
     public void deleteCustomer(Long id) {
-        customerRepository.delete(findCustomerById(id));
 
     }
 
-    private Customer findCustomerById(Long id){
-        return customerRepository.findById(id).orElseThrow(()-> new ResponseStatusException(
-                HttpStatus.NOT_FOUND, "Customer not found with id:  " + id
-        ));
     }
 }
