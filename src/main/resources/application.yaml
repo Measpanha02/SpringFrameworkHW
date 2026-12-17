@@ -1,10 +1,18 @@
 server:
   port: 9090
+
 spring:
-  jpa:
+  application:
+    name: banking
+  datasource:
+    url: jdbc:mysql://localhost:3306/banking_db
+    username: root
+    password: ${DB_PASSWORD}
+    jpa:
+    open-in-view: false
     hibernate:
       ddl-auto: update
     show-sql: true
-    h2:
-      console:
-        enabled: true
+    properties:
+      hibernate:
+        format_sql: true

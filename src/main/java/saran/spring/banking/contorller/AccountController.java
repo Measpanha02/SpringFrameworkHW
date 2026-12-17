@@ -36,7 +36,7 @@ public class AccountController {
 
     @PutMapping("/{id}")
     public AccountResponse updatedAccount(@PathVariable Integer id, @RequestBody AccountRequest account){
-       return accountService.updatedAccount(id, account);
+        return accountService.updatedAccount(id, account);
     }
 
     @DeleteMapping("/{id}")
